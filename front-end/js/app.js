@@ -1,10 +1,24 @@
 // URL base de la API Flask. Si cambia el puerto o servidor, modificar esta constante.
 const API_URL = "http://127.0.0.1:5000/api/v1";
-const TOKEN = "Bearer token-secreto-123";
+let TOKEN = "";
 
 const $ = (id) => document.getElementById(id);
 let bicicletas = [];
 let marcas = [];
+
+// Generar token dinamico
+async function generarToken() {
+  const respuesta = await fetch(`${API_URL}/token`, {
+    method: "POST"
+  });
+
+  if (!respuesta.ok) {
+    throw new Error("No se pudo generar el token");
+  }
+
+  const datos = await respuesta.json();
+  TOKEN = `Bearer ${datos.token}`;
+}
 
 async function api(endpoint, options = {}) {
   const respuesta = await fetch(`${API_URL}${endpoint}`, {
@@ -199,4 +213,12 @@ $("formBicicleta").addEventListener("submit", async (evento) => {
   }
 });
 
-document.addEventListener("DOMContentLoaded", cargarTodo);
+// Generar token al iniciar la pagina
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    await generarToken();
+    await cargarTodo();
+  } catch (error) {
+    mostrarMensaje(error.message, true);
+  }
+});
