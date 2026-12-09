@@ -1,6 +1,8 @@
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from pymongo import MongoClient
+import secrets
+import time
 
 # Importar modelos
 from .models.marca import Marca
@@ -37,15 +39,44 @@ def create_app():
     init_ventas_controller(venta_model)
     init_reportes_controller(db)
 
+    # Almacenar tokens activos
+    tokens_activos = {}
+
+    # Generar token dinamico
+    @app.route('/api/v1/token', methods=['POST'])
+    def generar_token():
+        ahora = time.time()
+
+        for token, expiracion in list(tokens_activos.items()):
+            if expiracion <= ahora:
+                tokens_activos.pop(token, None)
+
+        token = secrets.token_urlsafe(32)
+        tokens_activos[token] = ahora + 3600
+
+        return jsonify({"token": token}), 200
+
     # Middleware de Seguridad (Bearer Token)
     @app.before_request
     def verificar_token():
-        if request.path == '/' or request.method == 'OPTIONS':
+        if request.path in ['/', '/api/v1/token'] or request.method == 'OPTIONS':
             return
-        
-        token = request.headers.get("Authorization")
-        if not token or token != "Bearer token-secreto-123":
+
+        token = request.headers.get("Authorization", "")
+
+        if not token.startswith("Bearer "):
             return jsonify({"error": "No autorizado. Token invalido o ausente."}), 401
+
+        token = token[7:]
+
+        expiracion = tokens_activos.get(token)
+
+        if expiracion is None:
+            return jsonify({"error": "No autorizado. Token invalido."}), 401
+
+        if expiracion <= time.time():
+            tokens_activos.pop(token, None)
+            return jsonify({"error": "No autorizado. Token expirado."}), 401
 
     # Registrar Blueprints (Endpoints)
     app.register_blueprint(marcas_bp, url_prefix='/api/v1')
