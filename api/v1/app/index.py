@@ -40,7 +40,7 @@ def create_app():
     # Middleware de Seguridad (Bearer Token)
     @app.before_request
     def verificar_token():
-        if request.path == '/':
+        if request.path == '/' or request.method == 'OPTIONS':
             return
         
         token = request.headers.get("Authorization")

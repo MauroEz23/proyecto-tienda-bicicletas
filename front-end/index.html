@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tienda de bicicletas | Administración</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">🚲</span><div><strong>BIKE STORE</strong><small>Panel de administración</small></div></div>
+    <span class="api-status" id="apiStatus"><i></i> Comprobando API...</span>
+  </header>
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">SISTEMA DE INVENTARIO</p><h1>Administración de bicicletas</h1><p>Gestione el catálogo y consulte los reportes de ventas.</p></div>
+      <button class="btn btn-light" id="btnActualizar">↻ Actualizar datos</button>
+    </section>
+    <section class="stats">
+      <article class="stat-card"><span>Total de bicicletas</span><strong id="totalBicis">—</strong><small>Registros en catálogo</small></article>
+      <article class="stat-card"><span>Marcas registradas</span><strong id="totalMarcas">—</strong><small>Marcas disponibles</small></article>
+      <article class="stat-card"><span>Unidades en inventario</span><strong id="totalStock">—</strong><small>Stock actual</small></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Gestión de bicicletas</h2></div><button class="btn btn-primary" id="btnNueva">＋ Nueva bicicleta</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Modelo</th><th>Marca</th><th>Tipo</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="tablaBicicletas"><tr><td colspan="6" class="empty">Cargando bicicletas...</td></tr></tbody></table></div>
+    </section>
+    <section class="panel" id="formPanel" hidden>
+      <div class="panel-heading"><div><p class="eyebrow">FORMULARIO</p><h2 id="formTitulo">Agregar bicicleta</h2></div><button class="btn btn-light" id="btnCancelar">Cerrar</button></div>
+      <form id="formBicicleta" class="bike-form">
+        <input type="hidden" id="bikeId">
+        <label>Modelo<input id="modelo" required maxlength="100" placeholder="Ej. Marlin 5"></label>
+        <label>Marca<select id="marca" required><option value="">Seleccione una marca</option></select></label>
+        <label>Tipo<select id="tipo" required><option value="">Seleccione</option><option value="Ruta">Ruta</option><option value="Montana">Montaña</option><option value="Urbana">Urbana</option><option value="Electrica">Eléctrica</option></select></label>
+        <label>Precio<input id="precio" type="number" min="0" step="0.01" required></label>
+        <label>Stock<input id="stock" type="number" min="0" step="1" required></label>
+        <label>Color<input id="color" placeholder="Ej. Negro"></label>
+        <label>Talla<input id="talla" placeholder="Ej. M"></label>
+        <label>Peso<input id="peso" placeholder="Ej. 10.5 kg"></label>
+        <div class="form-actions"><button type="submit" class="btn btn-primary">Guardar bicicleta</button><button type="button" class="btn btn-light" id="btnCancelar2">Cancelar</button></div>
+      </form>
+    </section>
+    <section class="panel reports">
+      <div class="panel-heading"><div><p class="eyebrow">ANÁLISIS</p><h2>Reportes de ventas</h2></div><span class="muted">Información consultada desde la API</span></div>
+      <div class="report-grid">
+        <article class="report-card"><h3>Marcas con al menos una venta</h3><p>Marcas que registran ventas.</p><div class="table-wrap"><table><thead><tr><th>Marca</th></tr></thead><tbody id="reporteMarcas"><tr><td class="empty">Cargando...</td></tr></tbody></table></div></article>
+        <article class="report-card"><h3>Bicicletas vendidas y stock restante</h3><p>Unidades vendidas por modelo y existencia actual.</p><div class="table-wrap"><table><thead><tr><th>Modelo</th><th>Tipo</th><th>Vendidas</th><th>Stock</th></tr></thead><tbody id="reporteStock"><tr><td colspan="4" class="empty">Cargando...</td></tr></tbody></table></div></article>
+        <article class="report-card"><h3>Top 5 marcas más vendidas</h3><p>Ordenadas según la cantidad total vendida.</p><div class="table-wrap"><table><thead><tr><th>Marca</th><th>Unidades</th><th>Total vendido</th></tr></thead><tbody id="reporteTop"><tr><td colspan="3" class="empty">Cargando...</td></tr></tbody></table></div></article>
+      </div>
+    </section>
+    <div id="mensaje" class="message" role="status" aria-live="polite"></div>
+    <footer>Proyecto 1 · Desarrollo con Plataformas Abiertas · Tienda de bicicletas</footer>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>
